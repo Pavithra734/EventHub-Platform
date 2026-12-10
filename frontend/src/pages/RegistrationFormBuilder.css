@@ -1,0 +1,400 @@
+
+/* =====================================
+   EVENTHUB - OCEAN TEAL FORM BUILDER
+===================================== */
+
+.registration-builder-page,
+.registration-builder-page * {
+    box-sizing: border-box;
+}
+
+.registration-builder-page {
+    min-height: 100vh;
+    background: #f0fafa;
+    color: #123b4a;
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+}
+
+/* Navigation */
+
+.registration-builder-navbar {
+    background: #ffffff;
+    padding: 16px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #dcefee;
+    box-shadow: 0 3px 15px rgba(0, 77, 79, 0.05);
+}
+
+.registration-builder-navbar h2 {
+    color: #075b62;
+    margin: 0;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.registration-builder-navbar button {
+    border: 1px solid #d2eeea;
+    padding: 10px 17px;
+    border-radius: 9px;
+    background: #e6f6f4;
+    color: #087e83;
+    cursor: pointer;
+    font-weight: 650;
+    transition: all 0.2s ease;
+}
+
+.registration-builder-navbar button:hover {
+    background: #cceeea;
+    transform: translateY(-2px);
+}
+
+/* Main */
+
+.registration-builder-main {
+    max-width: 1000px;
+    margin: auto;
+    padding: 42px 22px 65px;
+}
+
+/* Heading */
+
+.registration-builder-heading {
+    margin-bottom: 30px;
+}
+
+.registration-builder-heading p {
+    color: #087e83;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+}
+
+.registration-builder-heading h1 {
+    color: #103647;
+    font-size: 31px;
+    font-weight: 800;
+    margin: 10px 0;
+    letter-spacing: -0.5px;
+}
+
+.registration-builder-heading span {
+    color: #718994;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* Form cards */
+
+.registration-builder-form-card,
+.registration-field-card,
+.registration-fields-empty {
+    background: #ffffff;
+    border: 1px solid #dfedeb;
+    border-radius: 16px;
+    padding: 27px;
+    box-shadow: 0 6px 22px rgba(15, 75, 80, 0.05);
+}
+
+/* Section heading */
+
+.registration-section-heading h2 {
+    color: #123d4b;
+    font-size: 20px;
+    font-weight: 750;
+    margin: 0 0 8px;
+}
+
+.registration-section-heading p {
+    color: #81969e;
+    font-size: 13px;
+    margin-bottom: 24px;
+    line-height: 1.6;
+}
+
+/* Fields */
+
+.registration-field {
+    margin-bottom: 21px;
+}
+
+.registration-field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: #254b58;
+    margin-bottom: 9px;
+}
+
+.registration-field input,
+.registration-field select {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #d7e7e5;
+    border-radius: 9px;
+    font-size: 13px;
+    outline: none;
+    background: #fbfefe;
+    color: #263f4b;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.registration-field input:focus,
+.registration-field select:focus {
+    border-color: #0ca9a6;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(12, 169, 166, 0.12);
+}
+
+.registration-field small {
+    display: block;
+    margin-top: 7px;
+    color: #8da1a7;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* Form grid */
+
+.registration-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: center;
+}
+
+/* Required toggle */
+
+.required-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    margin-bottom: 22px;
+}
+
+.required-toggle input {
+    width: 17px;
+    height: 17px;
+    accent-color: #087e83;
+    cursor: pointer;
+}
+
+.required-toggle strong,
+.required-toggle small {
+    display: block;
+}
+
+.required-toggle strong {
+    color: #254b58;
+    font-size: 13px;
+}
+
+.required-toggle small {
+    color: #8da1a7;
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+/* Add field button */
+
+.add-registration-field-button {
+    background: linear-gradient(135deg, #087e83, #0ca9a6);
+    color: #ffffff;
+    border: none;
+    padding: 13px 21px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 13px;
+    box-shadow: 0 5px 12px rgba(8, 126, 131, 0.15);
+    transition: all 0.2s ease;
+}
+
+.add-registration-field-button:hover:not(:disabled) {
+    background: linear-gradient(135deg, #06676d, #098f92);
+    transform: translateY(-2px);
+    box-shadow: 0 7px 16px rgba(8, 126, 131, 0.2);
+}
+
+.add-registration-field-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Error */
+
+.registration-builder-error {
+    background: #fff0ed;
+    border: 1px solid #ffdad3;
+    color: #c64c42;
+    padding: 13px 15px;
+    border-radius: 9px;
+    font-size: 13px;
+    margin-bottom: 17px;
+}
+
+/* Existing fields */
+
+.existing-registration-fields {
+    margin-top: 38px;
+}
+
+.registration-fields-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.registration-field-card {
+    padding: 21px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.registration-field-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(15, 75, 80, 0.09);
+}
+
+.registration-field-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.registration-field-card-top > div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.custom-field-icon {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: #e4f6f3;
+    color: #087e83;
+    font-size: 20px;
+}
+
+.registration-field-card h3 {
+    color: #123d4b;
+    font-size: 16px;
+    font-weight: 750;
+}
+
+.field-type-badge {
+    background: #e4f6f3;
+    color: #087e83;
+    padding: 6px 10px;
+    border-radius: 15px;
+    font-size: 10px;
+    font-weight: 750;
+}
+
+/* Field metadata */
+
+.registration-field-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin: 14px 0;
+}
+
+.registration-field-meta span {
+    background: #edf7f5;
+    color: #55727a;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+}
+
+.registration-field-options {
+    color: #718994;
+    font-size: 12px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* Delete button */
+
+.delete-registration-field-button {
+    background: #fff0ed;
+    color: #c64c42;
+    border: 1px solid #ffdad3;
+    padding: 9px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 650;
+    font-size: 12px;
+    margin-top: 12px;
+    transition: all 0.2s ease;
+}
+
+.delete-registration-field-button:hover {
+    background: #ffe1dc;
+}
+
+/* Empty state */
+
+.registration-fields-empty {
+    text-align: center;
+    padding: 45px 20px;
+}
+
+.registration-fields-empty span {
+    font-size: 38px;
+}
+
+.registration-fields-empty p {
+    color: #718994;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Loading */
+
+.registration-builder-loading {
+    padding: 50px;
+    text-align: center;
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    color: #718994;
+    background: #f0fafa;
+}
+
+/* Mobile */
+
+@media (max-width: 650px) {
+    .registration-fields-list,
+    .registration-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .registration-builder-main {
+        padding: 30px 14px;
+    }
+
+    .registration-builder-heading h1 {
+        font-size: 25px;
+    }
+
+    .registration-builder-form-card {
+        padding: 20px;
+    }
+
+    .registration-field-card {
+        padding: 18px;
+    }
+
+    .registration-builder-navbar {
+        padding: 15px;
+    }
+
+    .registration-builder-navbar h2 {
+        font-size: 19px;
+    }
+}

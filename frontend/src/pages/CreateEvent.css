@@ -1,0 +1,268 @@
+
+/* MAIN PAGE */
+
+.create-event-page {
+    min-height: 100vh;
+    background: #f0fafa;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #123b4a;
+}
+
+/* NAVBAR */
+
+.create-event-navbar {
+    background: #ffffff;
+    padding: 16px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #dcefee;
+    box-shadow: 0 3px 15px rgba(0, 77, 79, 0.05);
+}
+
+.create-event-navbar h2 {
+    color: #075b62;
+    margin: 0;
+    font-size: 23px;
+    font-weight: 750;
+}
+
+.create-event-navbar button {
+    border: none;
+    padding: 11px 18px;
+    border-radius: 9px;
+    background: #e6f6f4;
+    color: #087e83;
+    cursor: pointer;
+    font-weight: 650;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+.create-event-navbar button:hover {
+    background: #cceeea;
+    transform: translateY(-2px);
+}
+
+/* MAIN CONTENT */
+
+.create-event-main {
+    max-width: 850px;
+    margin: auto;
+    padding: 42px 25px;
+}
+
+/* HEADING */
+
+.create-event-heading {
+    margin-bottom: 28px;
+}
+
+.create-event-heading p {
+    color: #087e83;
+    font-size: 12px;
+    font-weight: 750;
+    letter-spacing: 1.8px;
+}
+
+.create-event-heading h1 {
+    color: #103647;
+    font-size: 32px;
+    font-weight: 750;
+    letter-spacing: -0.7px;
+    margin: 11px 0;
+}
+
+.create-event-heading span {
+    color: #718994;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* FORM */
+
+.create-event-form {
+    background: #ffffff;
+    padding: 34px;
+    border: 1px solid #dfedeb;
+    border-radius: 18px;
+    box-shadow: 0 7px 25px rgba(15, 75, 80, 0.06);
+}
+
+.form-section-heading h2 {
+    font-size: 20px;
+    color: #123d4b;
+    margin-bottom: 7px;
+    font-weight: 700;
+}
+
+.form-section-heading p {
+    color: #718994;
+    font-size: 13px;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+/* INPUT FIELDS */
+
+.create-field {
+    margin-bottom: 22px;
+}
+
+.create-field label {
+    display: block;
+    font-size: 14px;
+    font-weight: 650;
+    color: #254b58;
+    margin-bottom: 9px;
+}
+
+.create-field input,
+.create-field textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #d7e7e5;
+    border-radius: 9px;
+    background: #fbfefe;
+    color: #123b4a;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.create-field input::placeholder,
+.create-field textarea::placeholder {
+    color: #a0b2b7;
+}
+
+.create-field input:hover,
+.create-field textarea:hover {
+    border-color: #9ed5ce;
+}
+
+.create-field input:focus,
+.create-field textarea:focus {
+    border-color: #0ca9a6;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(12, 169, 166, 0.12);
+}
+
+.create-field textarea {
+    resize: vertical;
+    min-height: 120px;
+    line-height: 1.6;
+}
+
+/* DIVIDER */
+
+.form-divider {
+    height: 1px;
+    background: #e6f0ef;
+    margin: 30px 0;
+}
+
+/* DATE FIELDS */
+
+.date-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* ERROR */
+
+.create-event-error {
+    background: #fff0ed;
+    color: #c64c42;
+    padding: 14px 16px;
+    border: 1px solid #ffdad3;
+    border-radius: 9px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* FORM ACTIONS */
+
+.create-event-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 13px;
+    margin-top: 28px;
+}
+
+.create-event-actions button {
+    padding: 13px 23px;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: 650;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+.cancel-event-button {
+    background: #edf4f3;
+    color: #55727a;
+}
+
+.cancel-event-button:hover {
+    background: #dcebe9;
+    transform: translateY(-2px);
+}
+
+.save-event-button {
+    background: linear-gradient(135deg, #087e83, #0ca9a6);
+    color: white;
+    box-shadow: 0 5px 12px rgba(8, 126, 131, 0.15);
+}
+
+.save-event-button:hover:not(:disabled) {
+    background: linear-gradient(135deg, #06676d, #098f92);
+    transform: translateY(-2px);
+    box-shadow: 0 7px 16px rgba(8, 126, 131, 0.22);
+}
+
+.save-event-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .create-event-navbar {
+        padding: 14px 16px;
+    }
+
+    .create-event-navbar h2 {
+        font-size: 19px;
+    }
+
+    .create-event-main {
+        padding: 28px 15px;
+    }
+
+    .create-event-form {
+        padding: 22px 18px;
+        border-radius: 14px;
+    }
+
+    .date-fields {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .create-event-heading h1 {
+        font-size: 26px;
+    }
+
+    .create-event-actions {
+        flex-direction: column-reverse;
+    }
+
+    .create-event-actions button {
+        width: 100%;
+    }
+}

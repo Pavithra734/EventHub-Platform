@@ -1,0 +1,23 @@
+# Backend generated files
+backend/target/
+backend/*.log
+
+# Frontend dependencies and build files
+frontend/node_modules/
+frontend/dist/
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Editor files
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
