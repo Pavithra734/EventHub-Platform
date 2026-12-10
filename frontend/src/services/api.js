@@ -2,14 +2,13 @@
 import axios from 'axios';
 
 const API = axios.create({
-    baseURL: 'http://localhost:8080',
+    baseURL: import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080',
     headers: {
         'Content-Type': 'application/json'
     }
 });
 
 // Automatically attach JWT token to protected API requests
-
 API.interceptors.request.use(
     (config) => {
         const isPublicRequest =
@@ -29,6 +28,5 @@ API.interceptors.request.use(
     },
     (error) => Promise.reject(error)
 );
-
 
 export default API;

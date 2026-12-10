@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import axios from 'axios';
+import API from '../services/api';
 import './PublicHome.css';
 
 function PublicHome() {
@@ -20,9 +20,7 @@ function PublicHome() {
 
     const fetchEvents = async () => {
         try {
-            const response = await axios.get(
-                'http://localhost:8080/api/public/events'
-            );
+           const response = await API.get('/api/public/events');
 
             const publishedEvents = response.data;
             setEvents(publishedEvents);
@@ -32,8 +30,8 @@ function PublicHome() {
                 publishedEvents.map(async (event) => {
                     try {
                         const ticketResponse = await axios.get(
-                            `http://localhost:8080/api/public/events/${event.slug}/ticket-categories`
-                        );
+    `http://localhost:8080/api/public/events/${event.slug}/ticket-categories`
+);
 
                         return {
                             slug: event.slug,
