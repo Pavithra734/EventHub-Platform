@@ -1,10 +1,9 @@
 
 package com.eventhub.config;
 
+import java.util.List;
+
 import org.springframework.context.annotation.Bean;
-import org.springframework.web.cors.CorsConfiguration;
-import org.springframework.web.cors.CorsConfigurationSource;
-import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
@@ -13,6 +12,9 @@ import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.HttpStatusEntryPoint;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 import com.eventhub.security.JwtAuthenticationFilter;
 
@@ -23,7 +25,6 @@ public class SecurityConfig {
 
     public SecurityConfig(
             JwtAuthenticationFilter jwtAuthenticationFilter) {
-
         this.jwtAuthenticationFilter = jwtAuthenticationFilter;
     }
 
@@ -35,8 +36,8 @@ public class SecurityConfig {
             .csrf(csrf -> csrf.disable())
 
             .cors(cors ->
-            cors.configurationSource(corsConfigurationSource())
-        )
+                cors.configurationSource(corsConfigurationSource())
+            )
 
             .sessionManagement(session ->
                 session.sessionCreationPolicy(
@@ -53,23 +54,23 @@ public class SecurityConfig {
                 ).permitAll()
 
                 .requestMatchers(
-                	    "/",
-                	    "/api/health",
-                	    "/api/organizations/test",
-                	    "/api/public/events/**"
-                	).permitAll()
+                    "/",
+                    "/api/health",
+                    "/api/organizations/test",
+                    "/api/public/events/**"
+                ).permitAll()
+
                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+
                 .anyRequest().authenticated()
             )
 
-            // Return 401 when authentication is missing
             .exceptionHandling(exception -> exception
                 .authenticationEntryPoint(
                     new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)
                 )
             )
 
-            // Register JWT filter
             .addFilterBefore(
                 jwtAuthenticationFilter,
                 UsernamePasswordAuthenticationFilter.class
@@ -77,29 +78,38 @@ public class SecurityConfig {
 
         return http.build();
     }
+
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
 
         CorsConfiguration configuration = new CorsConfiguration();
 
         configuration.setAllowedOrigins(
-                java.util.List.of("http://localhost:5173")
+            List.of(
+                "http://localhost:5173",
+                "https://event-hub-platform.vercel.app",
+                "https://event-hub-platform-cqv730sz0-pavithra734s-projects.vercel.app"
+            )
         );
 
         configuration.setAllowedMethods(
-                java.util.List.of(
-                        "GET", "POST", "PUT", "DELETE", "OPTIONS"
-                )
+            List.of(
+                "GET",
+                "POST",
+                "PUT",
+                "DELETE",
+                "OPTIONS"
+            )
         );
 
         configuration.setAllowedHeaders(
-                java.util.List.of("*")
+            List.of("*")
         );
 
         configuration.setAllowCredentials(true);
 
         UrlBasedCorsConfigurationSource source =
-                new UrlBasedCorsConfigurationSource();
+            new UrlBasedCorsConfigurationSource();
 
         source.registerCorsConfiguration("/**", configuration);
 
